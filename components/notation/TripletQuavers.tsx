@@ -1,13 +1,12 @@
-
 import React from 'react';
 
 export const TripletQuavers: React.FC<{ className?: string }> = ({ className }) => (
     <div className={className} style={{ width: '90px' }}>
         <svg viewBox="0 0 90 100" fill="currentColor">
-            {/* Triplet bracket and number */}
-            <path d="M 26 8 L 26 15 L 48 15" stroke="currentColor" strokeWidth="2" fill="none" />
-            <path d="M 58 15 L 81 15 L 81 8" stroke="currentColor" strokeWidth="2" fill="none" />
-            <text x="48" y="22" textAnchor="middle" fontSize="16" fontWeight="bold">3</text>
+            {/* Triplet bracket and number. The bracket now opens downwards. */}
+            <path d="M 26 15 L 26 8 L 48 8" stroke="currentColor" strokeWidth="2" fill="none" />
+            <path d="M 58 8 L 81 8 L 81 15" stroke="currentColor" strokeWidth="2" fill="none" />
+            <text x="53" y="15" textAnchor="middle" fontSize="16" fontWeight="bold">3</text>
             
             {/* Note 1 */}
             <ellipse cx="15" cy="90" rx="10" ry="7"/>

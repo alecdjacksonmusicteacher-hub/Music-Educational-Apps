@@ -18,6 +18,18 @@ import { Unknown } from './components/notation/Unknown';
 import { InfoIcon } from './components/icons/InfoIcon';
 import { MusicNoteIcon } from './components/icons/MusicNoteIcon';
 import { RHYTHM_GUIDE } from './constants';
+import { CrotchetRest } from './components/notation/CrotchetRest';
+import { DottedCrotchetQuaverRest } from './components/notation/DottedCrotchetQuaverRest';
+import { DottedMinimRest } from './components/notation/DottedMinimRest';
+import { DottedQuaverSemiquaverRest } from './components/notation/DottedQuaverSemiquaverRest';
+import { FourSemiquaversRest } from './components/notation/FourSemiquaversRest';
+import { MinimRest } from './components/notation/MinimRest';
+import { QuaverTwoSemiquaversRest } from './components/notation/QuaverTwoSemiquaversRest';
+import { SemibreveRest } from './components/notation/SemibreveRest';
+import { SemiquaverDottedQuaverRest } from './components/notation/SemiquaverDottedQuaverRest';
+import { TripletQuaversRest } from './components/notation/TripletQuaversRest';
+import { TwoQuaversRest } from './components/notation/TwoQuaversRest';
+import { TwoSemiquaversQuaverRest } from './components/notation/TwoSemiquaversQuaverRest';
 
 type View = 'input' | 'notation';
 
@@ -37,6 +49,21 @@ const NoteDisplay: React.FC<{ note: RhythmicNote }> = ({ note }) => {
         case NoteType.SEMIQUAVER_DOTTED_QUAVER: return <SemiquaverDottedQuaver className={commonClassName} />;
         case NoteType.TRIPLET_QUAVERS: return <TripletQuavers className={commonClassName} />;
         case NoteType.UNKNOWN: return <Unknown lyric={note.lyric} className="h-32" />;
+        
+        // Rests
+        case NoteType.SEMIBREVE_REST: return <SemibreveRest className={commonClassName} />;
+        case NoteType.DOTTED_MINIM_REST: return <DottedMinimRest className={commonClassName} />;
+        case NoteType.MINIM_REST: return <MinimRest className={commonClassName} />;
+        case NoteType.CROTCHET_REST: return <CrotchetRest className={commonClassName} />;
+        case NoteType.DOTTED_CROTCHET_QUAVER_REST: return <DottedCrotchetQuaverRest className={commonClassName} />;
+        case NoteType.TWO_QUAVERS_REST: return <TwoQuaversRest className={commonClassName} />;
+        case NoteType.FOUR_SEMIQUAVERS_REST: return <FourSemiquaversRest className={commonClassName} />;
+        case NoteType.QUAVER_TWO_SEMIQUAVERS_REST: return <QuaverTwoSemiquaversRest className={commonClassName} />;
+        case NoteType.TWO_SEMIQUAVERS_QUAVER_REST: return <TwoSemiquaversQuaverRest className={commonClassName} />;
+        case NoteType.DOTTED_QUAVER_SEMIQUAVER_REST: return <DottedQuaverSemiquaverRest className={commonClassName} />;
+        case NoteType.SEMIQUAVER_DOTTED_QUAVER_REST: return <SemiquaverDottedQuaverRest className={commonClassName} />;
+        case NoteType.TRIPLET_QUAVERS_REST: return <TripletQuaversRest className={commonClassName} />;
+
         default: return null;
     }
 };
@@ -48,6 +75,7 @@ const App: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [isHelpVisible, setIsHelpVisible] = useState<boolean>(false);
     const [view, setView] = useState<View>('input');
+    const [isRestMode, setIsRestMode] = useState<boolean>(false);
 
     const handleGenerate = useCallback(async () => {
         if (!userInput.trim()) {
@@ -72,8 +100,10 @@ const App: React.FC = () => {
     };
 
     const handleRhythmButtonClick = useCallback((lyric: string) => {
-        setUserInput(prev => prev.trim() ? `${prev.trim()} ${lyric}` : lyric);
-    }, []);
+        const newPart = isRestMode ? `Ssh-${lyric}` : lyric;
+        setUserInput(prev => prev.trim() ? `${prev.trim()} ${newPart}` : newPart);
+        setIsRestMode(false);
+    }, [isRestMode]);
 
     const handleClear = () => {
         setUserInput('');
@@ -104,6 +134,13 @@ const App: React.FC = () => {
             />
              <div className="w-full pt-2">
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                    <button
+                        onClick={() => setIsRestMode(prev => !prev)}
+                        className={`p-2 font-mono rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 transition-all duration-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed font-semibold ${isRestMode ? 'bg-yellow-400 text-gray-900 ring-2 ring-yellow-300' : 'bg-slate-700 text-yellow-300 hover:bg-slate-600'}`}
+                        disabled={isLoading}
+                    >
+                        Ssh (Rest)
+                    </button>
                     {RHYTHM_GUIDE.map((rhythm) => (
                     <button
                         key={rhythm.lyric}
